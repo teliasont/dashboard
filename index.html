@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Dashboard</title>
+    <!-- Retro Pixel Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <!-- Font Awesome Minimal SVGs (using CDN for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="retro-theme">
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <div class="greeting">
+                    <h1 id="greetingText">Good Morning,</h1>
+                    <p class="date-display" id="dateDisplay">Monday, January 1</p>
+                </div>
+                <!-- Universal action button -->
+                <div class="header-actions">
+                    <!-- Theme Switcher -->
+                    <select id="themeSwitcher" class="btn" aria-label="Toggle Theme">
+                        <option value="system">Auto</option>
+                        <option value="light">Light</option>
+                        <option value="dark">Dark</option>
+                        <option value="darker">Darker</option>
+                    </select>
+
+                    <button class="btn btn-primary" id="addCategoryBtn" aria-label="Add Category">
+                        <i class="fas fa-folder-plus"></i> New Category
+                    </button>
+                    <!-- Settings toggle -> enters 'Edit Mode' where items can be deleted/modified -->
+                    <button class="btn btn-icon" id="toggleEditModeBtn" aria-label="Toggle Edit Mode" title="Toggle Edit Mode">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Categories Grid -->
+        <main class="categories-grid" id="categoriesGrid">
+            <!-- Categories will be injected here via JavaScript -->
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <!-- Modal: Add Category -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Add New Category</h2>
+                <button class="close-btn" data-close="categoryModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="categoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Name</label>
+                    <input type="text" id="categoryName" placeholder="e.g., Work, Social, Dev" required autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="categoryModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add/Edit Link -->
+    <div class="modal-overlay" id="linkModal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2 id="linkModalTitle">Add Link</h2>
+                <button class="close-btn" data-close="linkModal"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="linkForm">
+                <!-- Hidden inputs for tracking state -->
+                <input type="hidden" id="linkId">
+                <input type="hidden" id="linkTargetCategoryId">
+                
+                <div class="form-group">
+                    <label for="linkName">Name</label>
+                    <input type="text" id="linkName" placeholder="e.g., GitHub" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="linkUrl">URL</label>
+                    <input type="url" id="linkUrl" placeholder="https://github.com" required autocomplete="off">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" data-close="linkModal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
